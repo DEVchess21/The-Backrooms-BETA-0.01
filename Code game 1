@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title> survival at sea — 100×100</title>
+<style>
+  :root {
+    --glass: rgba(9, 20, 34, 0.56);
+    --border: rgba(255, 255, 255, 0.16);
+    --text: #eef6ff;
+    --muted: rgba(220, 236, 255, 0.72);
+    --accent: #38bdf8;
+    --hp: #ef4444;
+    --hunger: #f59e0b;
+    --warm: #fb923c;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: #04101c; color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  #game-canvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    display: block; touch-action: none; cursor: grab;
+  }
+  #game-canvas:active { cursor: grabbing; }
+
+  #water-overlay {
+    position: fixed; inset: 0; pointer-events: none; z-index: 2;
+    opacity: 0; transition: opacity 0.12s linear;
+    background: radial-gradient(circle at 50% 45%, rgba(8, 52, 82, 0.35), rgba(1, 10, 22, 0.92));
+    backdrop-filter: blur(2px);
+  }
+
+  .hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+  .panel {
+    background: var(--glass); border: 1px solid var(--border);
+    backdrop-filter: blur(10px); border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+  }
+
+  #top-bar {
+    position: fixed; top: 12px; left: 12px; right: 12px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  }
+  #vitals {
+    padding: 10px 12px; min-width: 205px; pointer-events: auto;
+  }
+  .vital-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+  .vital-row:last-child { margin-bottom: 0; }
+  .vital-label { width: 34px; color: var(--muted); font-weight: 600; }
+  .bar-bg { flex: 1; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+  .bar-fill { height: 100%; width: 100%; border-radius: 999px; transition: width 0.15s ease; }
+  #hp-bar { background: var(--hp); }
+  #hunger-bar { background: var(--hunger); }
+  #warm-bar { background: var(--warm); }
+  .vital-val { width: 30px; text-align: right; font-variant-numeric: tabular-nums; font-size: 11px; }
+
+  #right-hud {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: auto;
+  }
+  #clock-box {
+    padding: 7px 12px; font-size: 12px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+  }
+  #minimap-wrap {
