@@ -25,7 +25,6 @@
     pointer-events: none; z-index: 11; opacity: 0;
     transition: opacity 0.15s linear;
   }
-
   #hud { position: fixed; inset: 0; pointer-events: none; z-index: 12; display: none; }
   #top-bar {
     position: fixed; top: 8px; left: 12px; right: 12px;
@@ -1124,4 +1123,3 @@
 </script>
 </body>
 </html>
-
